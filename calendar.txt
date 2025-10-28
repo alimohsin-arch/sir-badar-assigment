@@ -1,0 +1,46 @@
+NAME = SYED ALI MOHSIN ABIDI
+SEAT NO =EB25210006091
+FATHER NAME = SYED SADAT ALI ABIDI
+
+import java.util.Scanner;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.Month;
+
+public class CalendarMonth {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Enter year: ");
+        int year = input.nextInt();
+
+        System.out.print("Enter month (1-12): ");
+        int month = input.nextInt();
+
+        LocalDate date = LocalDate.of(year, month, 1);
+        Month m = date.getMonth();
+
+        System.out.println("\nCalendar for the month of " + m + ", " + year);
+        System.out.println("Su  Mo  Tu  We  Th  Fr  Sa");
+
+        int startDay = date.getDayOfWeek().getValue(); 
+        if (startDay != 7) {
+            for (int i = 0; i < startDay; i++) {
+                System.out.print("    ");
+            }
+        }
+
+        int daysInMonth = date.lengthOfMonth();
+        for (int day = 1; day <= daysInMonth; day++) {
+            System.out.printf("%2d  ", day);
+
+            LocalDate current = LocalDate.of(year, month, day);
+            if (current.getDayOfWeek() == DayOfWeek.SATURDAY) {
+                System.out.println();
+            }
+        }
+
+        System.out.println();
+        input.close();
+    }
+}
